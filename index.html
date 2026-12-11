@@ -31,7 +31,7 @@
 html { scroll-behavior: auto; }
 html.lenis, html.lenis body { height: auto; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-weight: 300; font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -201,18 +201,23 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.
   .figures div + div { border-left: 0; border-top: 1px solid var(--line); padding-top: 1.4rem; }
   .collage { grid-template-columns: 1fr; gap: 2rem; }
   .collage .a, .collage .b { grid-column: 1; margin-top: 0; }
-  .collage .a { max-width: 70%; }
+  .collage .a { max-width: 78%; }
   .chapter, .study-in, .profile { grid-template-columns: minmax(0, 1fr); }
   .chapter.flip .media { order: 0; }
   .chapter .media, .tabs { position: static; }
   .tabs { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
   .tabs button { font-size: 1.9rem; }
   .expand figure { clip-path: inset(0 calc((1 - var(--p)) * 6%)); }
-  .expand img { aspect-ratio: auto; }
+  .expand img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .chapter .media img { aspect-ratio: auto; }
+  .chapter .media .plain img { aspect-ratio: auto; padding: 0.75rem; }
+  .wip img { padding: 1.5rem 0.75rem !important; }
+  .chapter h3 { font-size: 2rem; }
+  .chapter p { font-size: 0.95rem; }
   .study-head { grid-template-columns: minmax(0, 1fr); }
   .study p { justify-self: start; }
   .stage { aspect-ratio: 1 / 1; }
-  .photo-band img { aspect-ratio: 3 / 2; object-position: 50% 100%; }
+  .photo-band img { aspect-ratio: auto; }
   .lang button { padding: 0.3rem 0.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
